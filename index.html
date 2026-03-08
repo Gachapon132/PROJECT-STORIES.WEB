@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE STORIES | Whimsical Dreamscape</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Theme Selection Menu Modal -->
+    <div id="theme-menu-modal" class="theme-menu-modal">
+        <div class="theme-menu-container">
+            <h1 class="theme-menu-title">✨ Choose Your Story World ✨</h1>
+            <p class="theme-menu-subtitle">Select the perfect collection of tales for your age</p>
+            
+            <div class="theme-buttons-grid">
+                <button class="theme-btn theme-children" data-theme="children">
+                    <span class="theme-icon">🍼</span>
+                    <span class="theme-name">FOR CHILDREN</span>
+                    <span class="theme-desc">Ages 2-5 | Gentle & Soothing</span>
+                </button>
+                
+                <button class="theme-btn theme-kids" data-theme="kids">
+                    <span class="theme-icon">🎈</span>
+                    <span class="theme-name">FOR KIDS</span>
+                    <span class="theme-desc">Ages 6-9 | Fun & Adventurous</span>
+                </button>
+                
+                <button class="theme-btn theme-teen" data-theme="teen">
+                    <span class="theme-icon">🚀</span>
+                    <span class="theme-name">FOR TEEN</span>
+                    <span class="theme-desc">Ages 10-15 | Exciting & Inspiring</span>
+                </button>
+                
+                <button class="theme-btn theme-adult" data-theme="adult">
+                    <span class="theme-icon">🌟</span>
+                    <span class="theme-name">FOR ADULT</span>
+                    <span class="theme-desc">Ages 16+ | Deep & Profound</span>
+                </button>
+            </div>
+            
+            <p class="theme-menu-note">You can change this anytime from the menu</p>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <!-- background video showing only butterfly -->
+        <div class="background-video">
+            <iframe class="bg-video-iframe"
+                    src="https://www.youtube.com/embed/Yilv0p8GX6M?autoplay=1&mute=1&controls=0&loop=1&playlist=Yilv0p8GX6M&modestbranding=1&showinfo=0&playsinline=1&fs=0&rel=0&iv_load_policy=3"
+                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+            </iframe>
+        </div>
+        <div class="logo-container">
+            <img src="https://img.freepik.com/premium-photo/grand-story-telling-logo-circular-vector-style_998757-53.jpg" alt="The Stories Logo" class="site-logo">
+            <h1 class="main-title">THE DREAMSCAPE</h1>
+            <p class="site-info">
+                Welcome to the <strong>Whimsical Dreamscape</strong>, a digital sanctuary for lost tales. 
+                Our mission is to preserve the magic of imagination through short, bite-sized legends. 
+                Explore the grid below to find your next adventure.
+            </p>
+        </div>
+        
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="story-search" placeholder="Search for a magical tale..." autocomplete="off">
+            <button id="view-all-btn" class="view-all-btn" aria-label="View all stories">📚</button>
+            <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Change theme">🎭</button>
+        </div>
+    </header>
+
+    <!-- Horizontal carousel of featured stories (swipeable) -->
+    <div id="carousel-container" aria-label="Story carousel"></div>
+
+    <main id="grid-container"></main>
+
+    <!-- video story carousel inserted after grid -->
+    <section id="video-section">
+        <h2 class="section-title">Video Stories for Kids</h2>
+        <div id="video-carousel" aria-label="Kids video carousel"></div>
+    </section>
+
+    <!-- Story Overlay with 3D Book Flip -->
+    <div id="story-overlay">
+        <button class="close-btn">&times;</button>
+        <button class="audio-btn" aria-label="Read story aloud">🔊</button>
+        
+        <!-- voice gender selector -->
+        <div id="voice-controls" class="voice-controls">
+            <label><input type="radio" name="voice-gender" value="female" checked> Girl</label>
+            <label><input type="radio" name="voice-gender" value="male"> Boy</label>
+        </div>
+
+        <!-- 3D Book Container -->
+        <div class="book-container">
+            <div class="book" id="story-book">
+                <!-- Book spine for 3D effect -->
+                <div class="book-spine"></div>
+                
+                <!-- Pages will be dynamically generated here -->
+            </div>
+
+            <!-- Pagination controls for chaptered stories -->
+            <div id="pagination-controls" class="pagination-controls">
+                <div class="page-indicator">
+                    <span id="page-counter">Page 1 of 10</span>
+                </div>
+                <div class="nav-buttons">
+                    <button id="prev-btn" class="page-btn prev-btn">← Previous</button>
+                    <button id="next-btn" class="page-btn next-btn">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="falling-stars-container" id="stars-container"></div>
+
+    <audio id="page-turn-sound" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
